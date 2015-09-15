@@ -18,6 +18,10 @@ Validity of the ADDRESS is checked by the OS, it is not guaranteed that any phys
 
 NOTE: Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash, or melt down, or explode. You've been warned!
 
+## Optional parameters
+
+`-V | --version` - show version. This is new switch. It will cause the original program to fail. This is intentional.
+
 ## Output
 
 TBD. Please see the source or experiment.
