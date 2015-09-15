@@ -8,6 +8,7 @@ A read after write may help with this, so we'll add a switch to do read-back aft
 Anyway, the I/O memory we need to access must be always mapped in non-cached mode.
 
  * Protection against errors and misuse: The /dev/mem device is available only if allowed in the kernel config. Even if available, it does not let access any location - only I/O memory, only if its owner (some kernel driver) has not prohibited it. In kernel config, CONFIG_DEVMEM enables /dev/mem file; CONFIG_STRICT_DEVMEM enables restrictions (only I/O memory, etc).
+See [linux/drivers/char/mem.c](http://lxr.free-electrons.com/source/drivers/char/mem.c)
 
 * Q: Should reads/writes be used instead of mmap on /dev/mem? A: No, mmap is the way. Reads/writes are deprecated.
 
