@@ -34,7 +34,7 @@ The utility is a single file, it does not need special installation.
 
 Creating copies or links with different names (ex. "mem" instead of "devmem") to the executable file is ok.
 
-** Runtime dependencies** :  only the C library (libc.so, etc.) unless built statically.
+**Runtime dependencies**:  only the C library (libc.so, etc.) unless built statically.
 
 This program needs that access to /dev/mem file is enabled in the kernel.
 If it won't work, check for symbols CONFIG_DEVMEM in the kernel config file.
