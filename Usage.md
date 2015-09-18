@@ -1,8 +1,8 @@
 ## Command line
 
 
-    mem ADDRESS [w|b|h]  -- read memory and print
-    mem ADDRESS w|b|h VALUE  -- write VALUE into ADDRESS
+    devmem ADDRESS [w|b|h]  -- read memory and print
+    devmem ADDRESS w|b|h VALUE  -- write VALUE into ADDRESS
 
 
 ADDRESS is a physical address: a number, like 0x12345678
@@ -20,7 +20,7 @@ NOTE: Some physical addresses are hardware registers; writing **or even reading*
 
 ## Optional parameters
 
-`-V | --version` - show version. This is new switch. It will cause the original program to fail. This is intentional.
+`-V | --version` - show version. This is new switch. The original program will interpret it as read from address 0. To cause it to fail instead, add whatever 2nd arg not in w/h/b: for example "devmem -v -v" or 
 
 ## Output
 
