@@ -1,6 +1,10 @@
 ## TO DOs for T/C variant:
 
-*  Env. params for phys base, size:  DEVMEMBASE=0xnnnn DEVMEMSIZE=0xnnnnnn
+*  Env. params for phys base, size:  DEVMEMBASE=0xnnnn DEVMEMSIZE=0xnnnnnn 
+
+   Rebase address: DEVMEMREBASE, DEVMEMRESIZE: address & size to rebase from. 
+   If the parameter addr is in these limits, apply rebase, else fail? fallback to absolute mode?  
+
    These params must exist unless in legacy mode.
 *  "Legacy" parameter: -x (TBD) -- ignores the above limits, works as orig.version
 
