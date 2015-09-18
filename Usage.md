@@ -1,6 +1,5 @@
 ## Command line
 
-
     devmem ADDRESS [w|b|h]  -- read memory and print
     devmem ADDRESS w|b|h VALUE  -- write VALUE into ADDRESS
 
@@ -14,13 +13,13 @@ For reads, the size is W if not specified. For writes, the size must be specifie
 
 In the ADDRESS and VALUE numbers, prefix 0x is recognized for hex (the numbers are parsed with strtoul).
 
-Validity of the ADDRESS is checked by the OS, it is not guaranteed that any physical address can be accessed in this way.
+NOTE: It is not guaranteed that any physical address can be accessed by this program. Validity of the ADDRESS is checked by the OS. See the source of the driver of the /dev/mem device for details. 
 
-NOTE: Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash, or melt down, or explode. You've been warned!
+NOTE: Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash or melt down or explode. You've been warned!
 
 ## Optional parameters
 
-`-V | --version` - show version. This is new switch. The original program will interpret it as read from address 0. To cause it to fail instead, add whatever 2nd arg not in w/h/b: for example "devmem -v -v" or 
+`-V | --version` - show version. This is new switch. The original program will interpret it as read from address 0. To cause it to fail instead, add whatever 2nd arg not in w/h/b: for example "devmem -v -v".
 
 ## Output
 
@@ -31,6 +30,9 @@ TBD. Please see the source or experiment.
 0 - success
 
 Other value - parameter or runtime error (TBD)
+
+NOTE: accessing "wrong" memory address can cause immediate exit without any error message.
+Exit status needs to be checked. Use `set -e` to make shell check exit status.
 
 ## Installation
 
