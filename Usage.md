@@ -1,12 +1,14 @@
+Rev. 0.2
+
 ## Command line
 
-    devmem ADDRESS [w|b|h]  -- read memory and print
-    devmem ADDRESS w|b|h VALUE  -- write VALUE into ADDRESS
+    devmem [-sw] ADDRESS [w|b|h]  -- read memory and print
+    devmem [-sw] ADDRESS w|b|h VALUE  -- write VALUE into ADDRESS
 
 
 ADDRESS is a physical address: a number, like 0x12345678
 
-VALUE is a number like 0x1234 or 42 
+VALUE is a number like 0x1234 or 42 or 0123 (octal!)
 
 The w|b|h designate the size of the value to read or write. W is 4-bytes (int32), H is two bytes (int16), B means one byte (int8). Reads and writes are performed as single operation.
 For reads, the size is W if not specified. For writes, the size must be specified. Letters W,B,H are not case sensitive.
@@ -17,9 +19,19 @@ NOTE: It is not guaranteed that any physical address can be accessed by this pro
 
 NOTE: Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash or melt down or explode. You've been warned!
 
-## Optional parameters
+## Switches [-sw]
 
-`-V | --version` - show version. This is new switch. The original program will interpret it as read from address 0. To cause it to fail instead, add whatever 2nd arg not in w/h/b: for example "devmem -v -v".
+`-r` - read back after write, and print
+
+`-a` - do not require correct alignment
+
+`-A` - Absolute addresses. This does nothing in this version (it already works with absolute addresses)
+
+`-v | --version` - show version
+
+NOTE: The original program does not have switches and will interpret -v as read from address 0.
+
+To check whether you have this or the original version, add some bogus 2nd parameter, for example: "devmem -v -v".
 
 ## Output
 
@@ -43,4 +55,6 @@ Creating copies or links with different names (ex. "mem" instead of "devmem") to
 **Runtime dependencies**:  only the C library (libc.so, etc.) unless built statically.
 
 This program needs that access to /dev/mem file is enabled in the kernel.
-If it won't work, check for symbols CONFIG_DEVMEM in the kernel config file.
+If it does not work, check the kernel config file (CONFIG_DEVMEM must be defined, etc.).
+
+To access physical addresses > 32 bits:  use mmap2 instead of mmap (or maybe build the program in 64-bit mode).
