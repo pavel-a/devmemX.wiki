@@ -3,6 +3,15 @@ Rev. 0.9-TC
 In this version, the addresses can be rebased by parameters in environment.
 So the ADDRESS parameters below is not the real physical address.
 
+Example:
+
+~~~~~~~~~~~
+export DEVMEMREBASE=0xC0000000
+export DEVMEMBASE=0xA0020000
+devmem 0xC0123456 h
+~~~~~~~~~~~~
+The address 0xC0123456 in the above command will be rebased to 0xA0143456.
+
 ## Command line
 
     devmem [-sw] ADDRESS [w|b|h]  -- read memory and print
