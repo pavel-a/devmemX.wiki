@@ -15,6 +15,12 @@ For reads, the size is W if not specified. For writes, the size must be specifie
 
 In the ADDRESS and VALUE numbers, prefix 0x is recognized for hex (the numbers are parsed with strtoul).
 
+The size parameter can also be moved to the 1st place:
+
+    devmem [-sw] w|b|h ADDRESS        -- read memory and print
+    devmem [-sw] w|b|h ADDRESS VALUE  -- write VALUE into ADDRESS
+
+
 NOTE: It is not guaranteed that any physical address can be accessed by this program. Validity of the ADDRESS is checked by the OS. See the source of the driver of the /dev/mem device for details. 
 
 Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash or melt down or explode. You've been warned!
