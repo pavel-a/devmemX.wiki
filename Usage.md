@@ -1,4 +1,4 @@
-Rev. 0.2
+Rev. 0.3
 
 ## Command line
 
@@ -27,11 +27,13 @@ NOTE: Some physical addresses are hardware registers; writing **or even reading*
 
 `-A` - Absolute addresses. This does nothing in this version (it already works with absolute addresses)
 
-`-v | --version` - show version
+`-V, --version` - show version
 
-NOTE: The original program does not have switches and will interpret -v as read from address 0.
+`--help` - show usage
 
-To check whether you have this or the original version, add some bogus 2nd parameter, for example: "devmem -v -v".
+NOTE: The original program does not have switches. Giving it "--help" will read from address 0.
+
+To check whether you have this or the original version, add some bogus 2nd parameter. For example: "devmem -V -".
 
 ## Output
 
