@@ -17,7 +17,7 @@ In the ADDRESS and VALUE numbers, prefix 0x is recognized for hex (the numbers a
 
 NOTE: It is not guaranteed that any physical address can be accessed by this program. Validity of the ADDRESS is checked by the OS. See the source of the driver of the /dev/mem device for details. 
 
-NOTE: Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash or melt down or explode. You've been warned!
+Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash or melt down or explode. You've been warned!
 
 ## Switches [-sw]
 
@@ -25,7 +25,7 @@ NOTE: Some physical addresses are hardware registers; writing **or even reading*
 
 `-a` - do not require correct alignment
 
-`-A` - Absolute addresses. This does nothing in this version (it already works with absolute addresses)
+`-A` - Absolute addresses. This does nothing in this version (it always works with absolute addresses)
 
 `-V, --version` - show version
 
