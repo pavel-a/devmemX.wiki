@@ -35,15 +35,33 @@ Some physical addresses are hardware registers; writing **or even reading** them
 
 `-V, --version` - show version
 
+`-d` - debug. print some debug spew.
+
 `--help` - show usage
 
 NOTE: The original program does not have switches. Giving it "--help" will read from address 0.
 
 To check whether you have this or the original version, add some bogus 2nd parameter. For example: "devmem -V -".
 
+## Examples
+
+~~~~~~~~~~~~~
+devmem 0xC0001234 w   -- read 32-bit value at 0xC0001234 and print
+devmem 3221230132     -- same as above (size "w" used by default). Decimal numbers are OK.
+devmem W 0xC0001234   -- same as above
+
+devmem 0xC0001234 h 0x55aa -- write 16-bit value at 0xC0001234
+devmem -r 0xC0001234 1     -- write 32-bit value 1 at 0xC0001234, read back and print (size "w" used by default)
+devmem 0xC0004321 b 0x55   -- write 8-bit value at 0xC0004321
+
+devmem 0xC00043210      -- this will probably fail on a 32-bit system (address longer than 32 bits)
+devmem b 0xC0004321 257 -- will fail. Value does not fit in a byte.
+devmem 0xC0004321 w     -- will fail. Address not aligned on 4 bytes (try -a)
+~~~~~~~~~~
+
 ## Output
 
-TBD. Please see the source or experiment.
+TBD. Please experiment or see the source.
 
 ## Exit codes
 
