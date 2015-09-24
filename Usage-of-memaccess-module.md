@@ -58,9 +58,9 @@ The following environment variables should be set:
 
 NOTE: for our devmem utility (devmemx), these parameters can be not set, but this is special exception, intended to debug all other things.
 
-## Example:
+## Example 1: For new code
 
-Assume `DEVMEMBASE` is set to 0xC0000000 as above, then the following example will access the data at 0xC0001000 :
+Assume `DEVMEMBASE` is set to 0xC0000000 as above, then the following example will access the data at 0xC0001000. The code, however, does not know the physical address, and does not need to.
 
 ~~~~~~~
 // poky.c
@@ -88,6 +88,41 @@ int main()
    if (!p)
      return 3;
    printf("data= %#x\n", p->junk1);
+   
+   return 0;
+}
+~~~~~~~~~~
+
+## Example 2: Porting legacy code
+
+Assume the following example was written for base address 0xD0000000, but on certain platform it should be actually 0xC0000000.  Set `DEVMEMBASE`to 0xC0000000, and DEVMEMREBASE=0xD0000000. 
+The code will access the data at 0xC0001000.
+
+~~~~~~~
+// poky-legacy.c
+#include <stdlib.h>
+#include <stdio.h>
+#include "memaccess.h"
+
+#define MY_THING_ADDR 0xD0001000
+
+typedef struct {
+   int junk1;
+} my_thing;
+
+int main()
+{
+   void * mapping;
+   volatile my_thing *p;
+   if ( 0 != mem_init() )
+     return 1;
+   mapping = mem_create_mapping( MY_THING_ADDR, sizeof(my_thing), MF_PHYSICAL );
+   if (!mapping)
+     return 2;
+   p = mem_get_ptr(mapping, MY_THING_ADDR, sizeof(my_thing));
+   if (!p)
+     return 3;
+   printf("data at 0x%X = %d\n", MY_THING_ADDR, p->junk1);
    
    return 0;
 }
