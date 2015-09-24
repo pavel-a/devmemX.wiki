@@ -57,4 +57,38 @@ The following environment variables should be set:
   * ..... TBD
 
 NOTE: for our devmem utility (devmemx), these parameters can be not set, but this is special exception, intended to debug all other things.
- 
+
+## Example:
+
+Assume `DEVMEMBASE` is set to 0xC0000000 as above, then the following example will access the data at 0xC0001000 :
+
+~~~~~~~
+// poky.c
+#include <stdlib.h>
+#include <stdio.h>
+#include "memaccess.h"
+
+#define MY_THING_OFFS 0x1000
+
+typedef struct {
+   int32_t junk1;
+   int16_t junk2;
+} my_thing;
+
+int main()
+{
+   void * mapping;
+   volatile my_thing *p;
+   if ( 0 != mem_init() )
+     return 1;
+   mapping = mem_create_mapping( MY_THING_OFFS, sizeof(my_thing), 0 );
+   if (!mapping)
+     return 2;
+   p = mem_get_ptr(mapping, MY_THING_OFFS, sizeof(my_thing));
+   if (!p)
+     return 3;
+   printf("data= %#x\n", p->junk1);
+   
+   return 0;
+}
+~~~~~~~~~~
