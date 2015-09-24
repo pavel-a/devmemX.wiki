@@ -1,10 +1,12 @@
 # Memaccess module
 
+(ver. 0.95)
+
 This is a small "devmem library" to share among utilities in our package that do memory poking.
 
 Currently it is just a .c file that builds with every utility.
 
-Library functions: 
+Useful library functions: 
 
 ## memaccess.h  
 
@@ -43,3 +45,16 @@ physical address at all.
 * `int mem_get_version()` - get the library version
 
 ## Configuration
+
+The following environment variables should be set:
+
+* `DEVMEMBASE` - Base address of the physical memory block that the utilities should use (in C format, for example,  "DEVMEMBASE=0xC0000000"
+
+* `DEVMEMREBASE` - "Old" base address, used by legacy code. Physical addresses that are greater than this value will be rebased to DEVMEMBASE. For example, if DEVMEMREBASE=0xD0000000 and DEVMEMBASE=0xC0000000, address 0xD0001234 will be changed to 0xC0001234. If `mem_create_mapping` is used in offset mode, the offset will be added to the DEVMEMBASE value and DEVMEMREBASE will not be used.
+
+* `DEVMEMOPT` - Options. Evaluation of options occurs during `mem_init()` call.
+  *  `-d` enables debug output to stderr, if debug mode was not set already.
+  * ..... TBD
+
+NOTE: for our devmem utility (devmemx), these parameters can be not set, but this is special exception, intended to debug all other things.
+ 
