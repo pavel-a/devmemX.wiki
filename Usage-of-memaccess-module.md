@@ -1,6 +1,6 @@
 # Memaccess module
 
-(ver. 0.95)
+(TC branch only; ver. 0.95)
 
 This is a small "devmem library" to share among utilities in our package that do memory poking.
 
