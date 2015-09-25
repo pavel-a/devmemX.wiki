@@ -62,7 +62,16 @@ devmem 0xC0004321 0     -- will fail. Access size must be specified for write
 
 ## Output
 
-TBD. Please experiment or see the source.
+Write command prints nothing.
+
+Read command prints the data in format "%08X\n" to stdout.
+
+Example: data 0x3 will print as 00000003
+
+All error output prints to stderr.
+Help (usage) prints to stderr.
+
+Version prints to stdout.
 
 ## Exit codes
 
