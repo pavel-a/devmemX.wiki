@@ -8,12 +8,13 @@ __Examples__:
 
 ~~~~~~~~~~~
 export DEVMEMREBASE=0xC0000000
+export DEVMEMREBASEEND=0xC02FFFFF
 export DEVMEMBASE=0xA0020000
 devmem 0xC0123456 h
 ~~~~~~~~~~~~
 The address 0xC0123456 in the above command will be rebased to 0xA0143456.
 
-If the given address is **less than** DEVMEMREBASE, it **will not** be rebased.
+If the given address is less than DEVMEMREBASE or greater than DEVMEMREBASEEND, it **will not** be rebased.
 ~~~~~~~~~~~
 export DEVMEMREBASE=0xD0000000
 export DEVMEMBASE=0xA0020000
@@ -93,7 +94,7 @@ Creating copies or links with different names (ex. "mem" instead of "devmem") to
 
 The following environment variables must be set:
 
-* **DEVMEMREBASE** - the value to subtract from the ADDRESS parameter, if it is greater or equal to DEVMEMREBASE value.
+* **DEVMEMREBASE** - the value to subtract from the ADDRESS parameter, if it is greater or equal to DEVMEMREBASE value and less than **DEVMEMREBASEEND**.
 * **DEVMEMBASE** - the value to add to the ADDRESS parameter after subtraction
 
 If both DEVMEMBASE and DEVMEMREBASE are 0, the ADDRESS parameter will be used as is (no rebase will occur).
