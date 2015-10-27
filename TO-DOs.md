@@ -1,8 +1,16 @@
 ## TO DOs for T/C variant:
 
-How to ensure the orig version fails with new switches/params:
+Revise the TC version! it is not useful as is!
 
-Move h|w|b to argv[1] so argv[2] will be invalid to orig. app.
+ - Add explicit switch for offset mode (or by prog.name), in this mode ignore relocation params at all.
+    - instead, add another param for real size/end.
+ - Revise env vars: real base & real end vs reloc.base, reloc end.
+
+ - Consider merging it with main branch?
+
+----------
+How to ensure the orig version fails with new switches/params:
+ Move h|w|b to argv[1] so argv[2] will be invalid to orig. app.
 
 -----------
 
