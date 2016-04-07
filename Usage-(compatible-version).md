@@ -2,31 +2,30 @@ Rev. 0.3
 
 ## Command line
 
-    devmem [-sw] ADDRESS [w|b|h]  -- read memory and print
-    devmem [-sw] ADDRESS w|b|h VALUE  -- write VALUE into ADDRESS
+    devmem [-switches] ADDRESS [w|b|h]      -- read memory and print
+    devmem [-switches] ADDRESS w|b|h VALUE  -- write VALUE into ADDRESS
 
 
 ADDRESS is a physical address: a number, like 0x12345678
 
 VALUE is a number like 0x1234 or 42 or 0123 (octal!)
 
-The w|b|h designate the size of the value to read or write. W is 4-bytes (int32), H is two bytes (int16), B means one byte (int8). Reads and writes are performed as single operation.
-For reads, the size is W if not specified. For writes, the size must be specified. Letters W,B,H are not case sensitive.
+The **w|b|h** designate the size of the value to read or write. W is 4-bytes (int32), H is two bytes (int16), B means one byte (int8). Reads and writes are performed as single operation.
+For reads, the size is W if not specified. For writes, the size must be specified. Letters W,B,H are **not case sensitive**.
 
 In the ADDRESS and VALUE numbers, prefix 0x is recognized for hex (the numbers are parsed with strtoul).
 
-The size parameter can also be moved to the 1st place:
+The size parameter w|b|h can also be moved before ADDRESS:
 
-    devmem [-sw] w|b|h ADDRESS        -- read memory and print
-    devmem [-sw] w|b|h ADDRESS VALUE  -- write VALUE into ADDRESS
+    devmem [-switches] w|b|h ADDRESS        -- read memory and print
+    devmem [-switches] w|b|h ADDRESS VALUE  -- write VALUE into ADDRESS
 
 
-NOTE: It is not guaranteed that any physical address can be accessed by this program. Validity of the ADDRESS is checked by the OS. See the source of the driver of the /dev/mem device for details. 
+NOTE: It is not guaranteed that any physical address can be accessed by this program. Validity of the ADDRESS is checked by the OS. See the source of the kernel driver which provides the /dev/mem device for details. 
 
 Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash or melt down or explode. You've been warned!
 
-## Switches [-sw]
-
+## Switches 
 `-r` - read back after write, and print
 
 `-a` - do not require correct alignment
