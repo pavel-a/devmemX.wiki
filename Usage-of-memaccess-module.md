@@ -1,3 +1,6 @@
+*** will be rewritten, don't use as is
+
+
 # Memaccess module
 
 (TC branch only; ver. 0.95)
