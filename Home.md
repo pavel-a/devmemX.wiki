@@ -12,4 +12,8 @@ There are two versions: branch `master` (tags "0.xxx-tc") is drop-in compatible 
 
 The other branch (tags "1.x-tc") is temporary and will be deleted.
 
+We plan also to add a simple "devmem library" for C programs that need memory access; it will hide the ugly details of mmap'ing /dev/mem.
 
+Other ideas are on TODO page (some sane, some crazy).
+
+Enjoy.
