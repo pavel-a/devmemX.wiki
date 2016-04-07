@@ -1,3 +1,5 @@
+**** Will be rewritten, don't use this branch
+
 Rev. 1.0x-TC
 
 **In this version, the addresses are rebased by parameters set in the environment.**
