@@ -10,7 +10,7 @@ The memory we need to access is I/O memory, a memory mapped thru some PCI device
 
 There are two versions: branch `master` (tags "0.xxx-tc") is drop-in compatible with devmem2 (except the output is slightly different).
 
-We have also a simple "devmem library" for C programs that need memory access; it will hide the ugly details of mmap'ing /dev/mem. It is in [devmemlib repo](../../../devmemlib).
+We have also a simple "devmem library" for C programs that need memory access; it will hide the ugly details of mmap'ing /dev/mem. It is in [devmemlib repo](../../devmemlib)
 
 Other ideas are on TODO page (some sane, some crazy).
 
