@@ -1,12 +1,7 @@
-## TO DOs for T/C variant:
+## TO DOs
 
-Revise the TC version! it is not useful as is!
+___Delete the TC branch___
 
- - Add explicit switch for offset mode (or by prog.name), in this mode ignore relocation params at all.
-    - instead, add another param for real size/end.
- - Revise env vars: real base & real end vs reloc.base, reloc end.
-
- - Consider merging it with main branch?
 
 ----------
 How to ensure the orig version fails with new switches/params:
