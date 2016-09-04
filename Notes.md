@@ -4,7 +4,7 @@
  * The original **devmem** does atomic reads and writes, if the address is properly aligned. This is what we want to access hardware registers. 
  * However, they always do a read, even if the command specifies write. This is bad. Device registers are tricky, reads may be destructive. So we've removed the read [issue #2](https://github.com/pavel-a/devmemX/issues/2).
  * Apropos of **atomic access**: the original code does nothing special for that, no any acquire-release stuff. It just works because there are no concurrent threads.
-  * Also there's no special support for advanced PCI/PCIe operations like locked ops, atomic ops, etc.
+  * Also there's no special support for advanced PCI/PCIe operations like locked ops, atomic ops, RMW transactions etc.
   * Cached or non-cached memory (and other fancy attributes): the "owner" of the memory region is responsible for mmap'ping in correct mode.
 
 * Flush after write: we don't care. The kernel (or whatever is responsible for /dev/mem) should flush memory on munmap (explicit or automatic).
