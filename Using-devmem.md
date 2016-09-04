@@ -6,22 +6,21 @@ Rev. 0.3
     devmem [-switches] ADDRESS w|b|h VALUE  -- write VALUE into ADDRESS
 
 
-ADDRESS is a physical address: a number, like 0x12345678
+ADDRESS is a physical address: a number, like 0x12345678 (*)
 
-VALUE is a number like 0x1234 or 42 or 0123 (octal!)
+VALUE is a number like 0x1234 or 42 (*)
 
 The **w|b|h** designate the size of the value to read or write. W is 4-bytes (int32), H is two bytes (int16), B means one byte (int8). Reads and writes are performed as single operation.
 For reads, the size is W if not specified. For writes, the size must be specified. Letters W,B,H are **not case sensitive**.
-
-In the ADDRESS and VALUE numbers, prefix 0x is recognized for hex (the numbers are parsed with strtoul).
 
 The size parameter w|b|h can also be moved before ADDRESS:
 
     devmem [-switches] w|b|h ADDRESS        -- read memory and print
     devmem [-switches] w|b|h ADDRESS VALUE  -- write VALUE into ADDRESS
 
+(*) Decimal numbers for address and values are OK. Actually the numbers are read using C strtoul function, so it will interpret numbers like 0123 as octal! Probably not what you want!
 
-NOTE: It is not guaranteed that any physical address can be accessed by this program. Validity of the ADDRESS is checked by the OS. See the source of the kernel driver which provides the /dev/mem device for details. 
+NOTE: It is not guaranteed that any physical address can be accessed by this program. Validity of the ADDRESS may be checked by the OS. See the source of the kernel driver which provides the /dev/mem device for details. 
 
 Some physical addresses are hardware registers; writing **or even reading** them can cause your computer/device crash or melt down or explode. You've been warned!
 
@@ -40,7 +39,7 @@ Some physical addresses are hardware registers; writing **or even reading** them
 
 NOTE: The original program does not have switches. Giving it "--help" will read from address 0.
 
-To check whether you have this or the original version, add some bogus 2nd parameter. For example: "devmem -V -".
+To check whether you have this or the original version, add a bogus 2nd parameter which will make the old version fail. For example: "devmem -V -".
 
 ## Examples
 
@@ -49,14 +48,16 @@ devmem 0xC0001234 w   -- read 32-bit value at 0xC0001234 and print
 devmem 3221230132     -- same as above (size "w" used by default). Decimal numbers are OK.
 devmem W 0xC0001234   -- same as above
 
-devmem 0xC0001234 h 0x55aa -- write 16-bit value at 0xC0001234
+devmem 0xbf001234 h 0x55aa -- write 16-bit value 0x55AA at 0xBF001234
 devmem -r W 0xC0001234 1   -- write 32-bit value 1 at 0xC0001234, read back and print
-devmem 0xC0004321 b 0x55   -- write 8-bit value at 0xC0004321
+devmem 0xC0004321 b 0x55   -- write 8-bit value 0x55 at 0xC0004321
 
-devmem 0xC00043210      -- this will probably fail on a 32-bit system (address longer than 32 bits)
+# Examples of parameter validation 
+
+devmem 0xC00043210      -- this will normally fail on a 32-bit system (address longer than 32 bits)
 devmem b 0xC0004321 257 -- will fail. Value does not fit in a byte.
-devmem 0xC0004321 w     -- will fail. Address not aligned on 4 bytes (try -a)
-devmem 0xC0004321 0     -- will fail. Access size must be specified for write
+devmem 0xC0004321 w     -- will fail. Address not aligned on 4 bytes (use -a if you really mean it)
+devmem 0xC0004321 0     -- will fail. Access size (w/h/b) must be specified for write
 ~~~~~~~~~~
 
 ## Output
