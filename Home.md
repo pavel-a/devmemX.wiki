@@ -12,7 +12,6 @@ The memory we need to access is I/O memory, a memory mapped thru some PCI device
 
 We have also a simple "devmem library" for C and Python programs that need memory access; it will hide the ugly details of mmap'ing /dev/mem. It is in [devmemlib repo](../../devmemlib).
 
-Other ideas are on TODO page (some sane, some crazy).
 
 Enjoy.
 
