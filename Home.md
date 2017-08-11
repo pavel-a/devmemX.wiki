@@ -10,8 +10,9 @@ Differences:
 
 The memory we need to access is I/O memory, a memory mapped thru some PCI device's BARs. The BAR physical base address will vary on different host systems.  (Yes we know about ```/sys/bus/pci/...``` - but we have existing code that uses fixed physical addresses to maintain).
 
-We have also a simple "devmem library" for C and Python programs that need memory access; it will hide the ugly details of mmap'ing /dev/mem. It is in [devmemlib repo](../../devmemlib).
+We have also a simple "devmem library" for C and Python programs that need memory access; it will hide the ugly details of mmap'ing /dev/mem -- or it can use ```/sys/bus/pci/...``` instead for PCI BARs and config space. It is in [devmemlib repo](../../devmemlib).
 
+For Linux only.
 
 Enjoy.
 
